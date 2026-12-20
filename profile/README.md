@@ -14,6 +14,16 @@ Site : https://albert-junior-consulting.vercel.app
 
 Les dépôts de mission sont privés : ils contiennent le travail réalisé pour nos clients.
 
+## Les outils de l'asso
+
+| Dépôt | À quoi il sert |
+|---|---|
+| `inside` | L'outil interne : prospection, clients, missions, fiches de poste et passation, tableau de bord de chaque membre |
+| `projets` | La boîte à idées : chaque membre propose un projet, le bureau valide, on le réalise |
+| `modele-mission` | Le modèle de dépôt pour chaque nouvelle mission |
+
+**Une idée pour l'asso ?** Ouvre une issue « Proposer un projet » dans `projets` (réservé aux membres).
+
 ## Contributeurs
 
 Chaque personne qui a contribué est citée ici, par promo, à son départ.
