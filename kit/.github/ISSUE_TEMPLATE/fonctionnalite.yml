@@ -1,0 +1,31 @@
+name: Fonctionnalité
+description: Une chose nouvelle que le projet doit savoir faire
+labels: ["type:fonctionnalite"]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin
+      description: Pour qui, quel problème, en une ou deux phrases. Quelle règle du cadrage ?
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: Comment saura-t-on que c'est fini ? Une case par critère vérifiable.
+      value: |
+        - [ ] 
+        - [ ] Tests ajoutés et verts
+    validations:
+      required: true
+  - type: textarea
+    id: pistes
+    attributes:
+      label: Fichiers concernés, pistes techniques
+      description: Facultatif. Aide l'agent à démarrer vite.
+  - type: dropdown
+    id: priorite
+    attributes:
+      label: Priorité
+      options: ["haute", "moyenne", "basse"]

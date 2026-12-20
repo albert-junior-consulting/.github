@@ -22,6 +22,8 @@ Les dépôts de mission sont privés : ils contiennent le travail réalisé pour
 | `projets` | La boîte à idées : chaque membre propose un projet, le bureau valide, on le réalise |
 | `modele-mission` | Le modèle de dépôt pour chaque nouvelle mission |
 
+**Tu travailles sur un projet de l'asso ?** Lis d'abord [les règles communes](https://github.com/albert-junior-consulting/.github/blob/main/REGLES-AJC.md) et [comment travailler](https://github.com/albert-junior-consulting/.github/blob/main/COMMENT-TRAVAILLER.md). Elles valent aussi pour les agents IA.
+
 **Une idée pour l'asso ?** Ouvre une issue « Proposer un projet » dans `projets` (réservé aux membres).
 
 ## Contributeurs

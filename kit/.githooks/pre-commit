@@ -1,0 +1,20 @@
+#!/bin/sh
+# 1) Refuse de committer un fichier secret. 2) Exige une entrée dans JOURNAL.md (merges exemptés).
+# En cas d'urgence seulement : git commit --no-verify
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
+
+SECRETS=$(printf '%s\n' "$STAGED" | grep -E '(^|/)\.env$|(^|/)\.env\.local$|(^|/)\.venv/|(^|[/_ .-])[Mm][Dd][Pp]([_ .-]|$)|[Mm]ot de passe' || true)
+if [ -n "$SECRETS" ]; then
+  echo "✋ Commit refusé : fichier(s) secret(s) dans l'index :"
+  printf '%s\n' "$SECRETS" | sed 's/^/   /'
+  echo "   Retire-les : git restore --staged <fichier> (et vérifie .gitignore)."
+  exit 1
+fi
+
+git rev-parse -q --verify MERGE_HEAD >/dev/null && exit 0
+if ! printf '%s\n' "$STAGED" | grep -qx 'JOURNAL.md'; then
+  echo "✋ Commit refusé : ajoute une entrée en haut de JOURNAL.md (voir le modèle), puis 'git add JOURNAL.md'."
+  echo "   Un essai qui n'a pas marché ? Note-le aussi dans docs/ESSAIS_ECHOUES.md."
+  exit 1
+fi
+exit 0

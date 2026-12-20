@@ -1,0 +1,25 @@
+# Secrets (jamais dans git)
+.env
+.env.local
+*.pem
+secrets/
+
+# Environnements et caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+
+# Claude Code : copies de travail des agents parallèles, réglages perso
+.claude/worktrees/
+.claude/settings.local.json
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini

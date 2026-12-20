@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Journal mis à jour (PR uniquement)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin "${{ github.base_ref }}"
+          if ! git diff --name-only "origin/${{ github.base_ref }}" HEAD | grep -qx 'JOURNAL.md'; then
+            echo "::error::La PR doit ajouter une entrée dans JOURNAL.md"
+            exit 1
+          fi
+
+      - name: Python
+        if: hashFiles('pyproject.toml', 'requirements.txt') != ''
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Tests Python
+        if: hashFiles('pyproject.toml', 'requirements.txt') != ''
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f pyproject.toml ]; then pip install -e . || true; fi
+          pip install pytest
+          if [ -d tests ] || ls test_*.py >/dev/null 2>&1; then python -m pytest -q; else echo "Pas encore de tests."; fi
+
+      - name: Node
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Tests Node
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci || npm install
+          npm test --if-present
