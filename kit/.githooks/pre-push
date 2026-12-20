@@ -1,0 +1,23 @@
+#!/bin/sh
+# Avant chaque push : les tests doivent passer. Détecte Python (pytest) ou Node (npm test).
+# En cas d'urgence seulement : git push --no-verify
+if [ -f pyproject.toml ] || [ -f requirements.txt ]; then
+  if [ -d tests ] || ls test_*.py >/dev/null 2>&1; then
+    PY=$(command -v python || command -v python3 || command -v py)
+    if [ -z "$PY" ]; then
+      echo "✋ Push refusé : Python introuvable, les tests ne peuvent pas tourner."
+      exit 1
+    fi
+    if ! "$PY" -m pytest -q; then
+      echo "✋ Push refusé : des tests échouent (ou pytest n'est pas installé)."
+      exit 1
+    fi
+  fi
+fi
+if [ -f package.json ] && grep -q '"test"' package.json; then
+  if ! npm test --silent; then
+    echo "✋ Push refusé : des tests échouent (npm test)."
+    exit 1
+  fi
+fi
+exit 0

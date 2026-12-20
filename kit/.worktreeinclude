@@ -1,0 +1,2 @@
+# Fichiers ignorés par git à copier dans les worktrees des agents parallèles (clés locales).
+.env
